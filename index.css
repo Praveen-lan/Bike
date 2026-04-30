@@ -5,21 +5,21 @@ body {
 
 /* Header */
 header {
-    background-color: #dc6464;
+    background-color: #222;
     color: white;
     padding: 15px;
     text-align: center;
 }
 
-/* Layout */
+
 .container {
     display: flex;
 }
 
-/* Sidebar */
+
 .sidebar {
     width: 200px;
-    background-color: #c25151;
+    background-color: #333;
     height: 100vh;
     padding-top: 20px;
 }
@@ -34,8 +34,6 @@ header {
 .sidebar a:hover {
     background-color: #575757;
 }
-
-/* Content */
 .content {
     flex: 1;
     padding: 20px;
