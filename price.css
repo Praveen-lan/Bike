@@ -1,0 +1,140 @@
+body {
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+#instruction {
+    position: absolute;
+    top: 20px;
+    font-size: 18px;
+    opacity: 0.7;
+}
+
+.scene {
+    position: relative;
+}
+
+.match {
+    position: relative;
+    width: 20px;
+    height: 150px;
+}
+
+/* Match Stick */
+.match-stick {
+    width: 6px;
+    height: 120px;
+    background: linear-gradient(#d4a373, #8b5e34);
+    margin: auto;
+    border-radius: 3px;
+}
+
+/* Match Head */
+.match-head {
+    width: 16px;
+    height: 16px;
+    background: #444;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 2px;
+}
+
+/* Flame */
+.flame-container {
+    position: absolute;
+    top: -40px;
+    left: -5px;
+    display: none;
+}
+
+.flame {
+    width: 30px;
+    height: 50px;
+    background: radial-gradient(circle, #ffcc00 20%, #ff6600 60%, transparent 80%);
+    border-radius: 50% 50% 50% 50%;
+    animation: flicker 0.2s infinite alternate;
+}
+
+/* Flicker animation */
+@keyframes flicker {
+    from {
+        transform: scale(1) rotate(-2deg);
+        opacity: 0.9;
+    }
+    to {
+        transform: scale(1.1) rotate(2deg);
+        opacity: 1;
+    }
+}
+
+/* Smoke */
+#smoke-container {
+    position: absolute;
+    top: -60px;
+    left: -10px;
+    display: none;
+}
+
+.smoke {
+    width: 20px;
+    height: 20px;
+    background: rgba(200, 200, 200, 0.3);
+    border-radius: 50%;
+    position: absolute;
+    animation: smokeUp 2s infinite;
+}
+
+.smoke-1 { left: 0; animation-delay: 0s; }
+.smoke-2 { left: 10px; animation-delay: 0.5s; }
+.smoke-3 { left: 5px; animation-delay: 1s; }
+
+@keyframes smokeUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-60px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Sparkles */
+.sparkles {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+}
+
+.sparkles::before,
+.sparkles::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: yellow;
+    border-radius: 50%;
+    animation: spark 0.5s infinite alternate;
+}
+
+.sparkles::after {
+    left: 20px;
+    animation-delay: 0.2s;
+}
+
+@keyframes spark {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+}

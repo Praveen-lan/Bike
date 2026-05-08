@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - BikeHub</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, #e74c3c 0%, #2c3e50 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .contact-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 40px 0;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group button {
+            width: 100%;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-group button:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .info-card p {
+            color: #666;
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card a {
+            color: #e74c3c;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .info-card a:hover {
+            text-decoration: underline;
+        }
+
+        .hours {
+            background-color: #ecf0f1;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+        }
+
+        .hours p {
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+
+        .faq-section {
+            background-color: white;
+            padding: 40px 20px;
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+
+        .faq-item {
+            background-color: white;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: #ecf0f1;
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            color: #666;
+            display: none;
+            background-color: white;
+            line-height: 1.8;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        .faq-toggle {
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .faq-toggle.show {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🏍️ BikeHub</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="Bikes.html" class="nav-link">Bikes</a></li>
+                <li><a href="Price.html" class="nav-link">Price List</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="hamburger"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <h1>Get in Touch</h1>
+        <p>We'd love to hear from you. Contact us for any inquiries!</p>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="bikes-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h2>Send us a Message</h2>
+                    <form onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bike">Interested Bike Model</label>
+                            <select id="bike" name="bike">
+                                <option value="">Select a bike</option>
+                                <option value="Hero Splendor Plus">Hero Splendor Plus</option>
+                                <option value="Honda CB Shine">Honda CB Shine</option>
+                                <option value="Yamaha R15 V4">Yamaha R15 V4</option>
+                                <option value="Bajaj Pulsar RS200">Bajaj Pulsar RS200</option>
+                                <option value="Royal Enfield Classic 350">Royal Enfield Classic 350</option>
+                                <option value="KTM 390 Duke">KTM 390 Duke</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required placeholder="What is this about?">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required placeholder="Tell us more..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <!-- Address -->
+                    <div class="info-card">
+                        <h3>📍 Visit Us</h3>
+                        <p>BikeHub Showroom</p>
+                        <p>123 Bike Street, Near Mumbai Central</p>
+                        <p>Mumbai, Maharashtra 400001</p>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="info-card">
+                        <h3>📞 Call Us</h3>
+                        <p>Sales: <a href="tel:+919100678543">+91-9100-678-543</a></p>
+                        <p>Support: <a href="tel:+919876543210">+91-9876-543-210</a></p>
+                        <p>Toll Free: <a href="tel:18001234567">1800-123-4567</a></p>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="info-card">
+                        <h3>📧 Email Us</h3>
+                        <p><a href="mailto:info@bikehub.com">info@bikehub.com</a></p>
+                        <p><a href="mailto:sales@bikehub.com">sales@bikehub.com</a></p>
+                        <p><a href="mailto:support@bikehub.com">support@bikehub.com</a></p>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="info-card">
+                        <h3>⏰ Business Hours</h3>
+                        <div class="hours">
+                            <p><strong>Monday - Friday:</strong> 10:00 AM - 8:00 PM</p>
+                            <p><strong>Saturday:</strong> 11:00 AM - 7:00 PM</p>
+                            <p><strong>Sunday:</strong> 12:00 PM - 6:00 PM</p>
+                            <p style="color: #e74c3c;"><strong>Closed on National Holidays</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What are your financing options?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer multiple financing options including bank EMI at 6.5-8.5% p.a., credit card payments with cashback, and exchange offers. Our finance team can customize a package that suits your budget.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What warranty coverage do you provide?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>All our bikes come with a 5-year warranty covering manufacturing defects and engine issues. Extended warranty options are also available for additional peace of mind.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do you provide after-sales service?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! We have a dedicated service center with trained technicians. We provide regular maintenance, spare parts, and emergency roadside assistance. First service is free with every purchase.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I test drive a bike before purchasing?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! We encourage all customers to take a test drive. Just visit our showroom with valid ID and insurance documents. Our team will arrange everything for a safe and enjoyable test drive experience.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What documents are required for purchase?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>You'll need valid ID (Aadhar/Passport), address proof, PAN card, and driving license. For financing, additional documents like income proof and bank statements may be required. Our team will guide you through the entire process.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do you offer exchange on old bikes?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we accept old bikes as part exchange. We provide fair market value quotes and can offer bonuses up to ₹50,000 depending on the condition of your old bike. Contact us for a free evaluation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About BikeHub</h4>
+                    <p>Your trusted partner for quality motorcycles and expert service since 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="Bikes.html">Bikes</a></li>
+                        <li><a href="Price.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 123 Bike Street, Mumbai</p>
+                    <p>📞 +91-9100-678-543</p>
+                    <p>📧 info@bikehub.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BikeHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const bike = document.getElementById('bike').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Simulate form submission
+            alert(`Thank you ${name}!\n\nYour message has been received. We'll contact you at ${phone} soon.\n\nBike Interested: ${bike || 'Not specified'}`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            answer.classList.toggle('show');
+            toggle.classList.toggle('show');
+
+            // Close other FAQs
+            document.querySelectorAll('.faq-answer.show').forEach(openAnswer => {
+                if (openAnswer !== answer) {
+                    openAnswer.classList.remove('show');
+                    openAnswer.previousElementSibling.querySelector('.faq-toggle').classList.remove('show');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

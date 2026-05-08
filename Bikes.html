@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bikes - BikeHub</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .bikes-hero {
+            background: linear-gradient(135deg, #e74c3c 0%, #2c3e50 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .bikes-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-section {
+            background-color: white;
+            padding: 30px 20px;
+            border-bottom: 1px solid #ecf0f1;
+            margin-bottom: 40px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 10px 15px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
+        .tab-btn:hover {
+            color: #e74c3c;
+        }
+
+        .bike-detail {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            transition: all 0.3s ease;
+        }
+
+        .bike-detail:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .bike-detail-image {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            min-height: 250px;
+        }
+
+        .bike-detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bike-detail-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bike-detail-content h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .bike-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .spec {
+            background-color: #ecf0f1;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .spec-label {
+            font-weight: bold;
+            color: #2c3e50;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .spec-value {
+            color: #e74c3c;
+            font-size: 1.1rem;
+            margin-top: 0.3rem;
+        }
+
+        .bike-description {
+            color: #666;
+            line-height: 1.8;
+            margin: 1rem 0;
+        }
+
+        .bike-action {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-inquire {
+            flex: 1;
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-inquire:hover {
+            background-color: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .bike-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .bikes-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .filter-group select,
+            .filter-group input {
+                width: 100%;
+            }
+
+            .category-tabs {
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🏍️ BikeHub</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="Bikes.html" class="nav-link active">Bikes</a></li>
+                <li><a href="Price.html" class="nav-link">Price List</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="hamburger"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bikes-hero">
+        <h1>Our Bike Collection</h1>
+        <p>Explore our wide range of premium motorcycles</p>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-group">
+                <label for="engineFilter">Engine Size:</label>
+                <select id="engineFilter" onchange="filterBikes()">
+                    <option value="">All</option>
+                    <option value="100-150">100-150cc</option>
+                    <option value="150-250">150-250cc</option>
+                    <option value="250-500">250-500cc</option>
+                    <option value="500+">500cc+</option>
+                </select>
+
+                <label for="priceFilter">Price Range:</label>
+                <select id="priceFilter" onchange="filterBikes()">
+                    <option value="">All Prices</option>
+                    <option value="0-100000">Below ₹1 Lakh</option>
+                    <option value="100000-150000">₹1-1.5 Lakh</option>
+                    <option value="150000-200000">₹1.5-2 Lakh</option>
+                    <option value="200000+">Above ₹2 Lakh</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bikes List -->
+    <section class="bikes-section">
+        <div class="container">
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="filterByCategory('all')">All Bikes</button>
+                <button class="tab-btn" onclick="filterByCategory('commuter')">Commuters</button>
+                <button class="tab-btn" onclick="filterByCategory('sports')">Sports</button>
+                <button class="tab-btn" onclick="filterByCategory('cruiser')">Cruisers</button>
+            </div>
+
+            <!-- Bike 1 -->
+            <div class="bike-detail" data-category="commuter" data-engine="100-150" data-price="72000">
+                <div class="bike-detail-image">
+                    <img src="https://rukminim2.flixcart.com/image/300/300/xif0q/motorcycle/m/0/q/-original-imahftze35n69gxh.jpeg?q=90" alt="Hero Splendor">
+                </div>
+                <div class="bike-detail-content">
+                    <div>
+                        <h2>Hero Splendor Plus</h2>
+                        <p class="bike-description">The most popular commuter bike in India with excellent fuel efficiency and reliability.</p>
+                        <div class="bike-specs">
+                            <div class="spec">
+                                <span class="spec-label">Engine</span>
+                                <span class="spec-value">110cc</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Power</span>
+                                <span class="spec-value">8 PS</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Mileage</span>
+                                <span class="spec-value">80-90 km/l</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Seat Height</span>
+                                <span class="spec-value">775 mm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">₹72,000</p>
+                        <div class="bike-action">
+                            <button class="btn btn-primary btn-inquire">Inquire Now</button>
+                            <button class="btn btn-secondary" onclick="addToCompare('Hero Splendor Plus')">Compare</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bike 2 -->
+            <div class="bike-detail" data-category="commuter" data-engine="100-150" data-price="95000">
+                <div class="bike-detail-image">
+                    <img src="https://media.zigcdn.com/media/content/2015/Nov/honda-cb-shine-sp-launch-india-pic-image-zigwheels-m4_720x540.jpg" alt="Honda CB Shine">
+                </div>
+                <div class="bike-detail-content">
+                    <div>
+                        <h2>Honda CB Shine</h2>
+                        <p class="bike-description">Reliable and efficient commuter bike with Honda's renowned engineering quality.</p>
+                        <div class="bike-specs">
+                            <div class="spec">
+                                <span class="spec-label">Engine</span>
+                                <span class="spec-value">125cc</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Power</span>
+                                <span class="spec-value">11 PS</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Mileage</span>
+                                <span class="spec-value">70-80 km/l</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Seat Height</span>
+                                <span class="spec-value">795 mm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">₹95,000</p>
+                        <div class="bike-action">
+                            <button class="btn btn-primary btn-inquire">Inquire Now</button>
+                            <button class="btn btn-secondary" onclick="addToCompare('Honda CB Shine')">Compare</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bike 3 -->
+            <div class="bike-detail" data-category="sports" data-engine="150-250" data-price="165000">
+                <div class="bike-detail-image">
+                    <img src="https://via.placeholder.com/400x400/9b59b6/ffffff?text=Yamaha+R15" alt="Yamaha R15">
+                </div>
+                <div class="bike-detail-content">
+                    <div>
+                        <h2>Yamaha R15 V4</h2>
+                        <p class="bike-description">Sporty design with advanced ABS technology and assist clutch for enthusiasts.</p>
+                        <div class="bike-specs">
+                            <div class="spec">
+                                <span class="spec-label">Engine</span>
+                                <span class="spec-value">155cc</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Power</span>
+                                <span class="spec-value">18.6 PS</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Top Speed</span>
+                                <span class="spec-value">120 km/h</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Brakes</span>
+                                <span class="spec-value">ABS + Assist</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">₹1,65,000</p>
+                        <div class="bike-action">
+                            <button class="btn btn-primary btn-inquire">Inquire Now</button>
+                            <button class="btn btn-secondary" onclick="addToCompare('Yamaha R15 V4')">Compare</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bike 4 -->
+            <div class="bike-detail" data-category="sports" data-engine="150-250" data-price="175000">
+                <div class="bike-detail-image">
+                    <img src="https://via.placeholder.com/400x400/e74c3c/ffffff?text=Bajaj+Pulsar" alt="Bajaj Pulsar">
+                </div>
+                <div class="bike-detail-content">
+                    <div>
+                        <h2>Bajaj Pulsar RS200</h2>
+                        <p class="bike-description">Aggressive styling with powerful 200cc engine, perfect for performance enthusiasts.</p>
+                        <div class="bike-specs">
+                            <div class="spec">
+                                <span class="spec-label">Engine</span>
+                                <span class="spec-value">199.5cc</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Power</span>
+                                <span class="spec-value">24.5 PS</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Top Speed</span>
+                                <span class="spec-value">140 km/h</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Brakes</span>
+                                <span class="spec-value">Dual Disc ABS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">₹1,75,000</p>
+                        <div class="bike-action">
+                            <button class="btn btn-primary btn-inquire">Inquire Now</button>
+                            <button class="btn btn-secondary" onclick="addToCompare('Bajaj Pulsar RS200')">Compare</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bike 5 -->
+            <div class="bike-detail" data-category="cruiser" data-engine="250-500" data-price="175000">
+                <div class="bike-detail-image">
+                    <img src="https://via.placeholder.com/400x400/f39c12/ffffff?text=Royal+Enfield" alt="Royal Enfield">
+                </div>
+                <div class="bike-detail-content">
+                    <div>
+                        <h2>Royal Enfield Classic 350</h2>
+                        <p class="bike-description">Iconic retro cruiser with timeless design and comfortable riding position.</p>
+                        <div class="bike-specs">
+                            <div class="spec">
+                                <span class="spec-label">Engine</span>
+                                <span class="spec-value">349cc</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Power</span>
+                                <span class="spec-value">20 PS</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Torque</span>
+                                <span class="spec-value">28 Nm</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Brakes</span>
+                                <span class="spec-value">Dual Disc</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">₹1,75,000</p>
+                        <div class="bike-action">
+                            <button class="btn btn-primary btn-inquire">Inquire Now</button>
+                            <button class="btn btn-secondary" onclick="addToCompare('Royal Enfield Classic 350')">Compare</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bike 6 -->
+            <div class="bike-detail" data-category="sports" data-engine="250-500" data-price="220000">
+                <div class="bike-detail-image">
+                    <img src="https://via.placeholder.com/400x400/e67e22/ffffff?text=KTM+390" alt="KTM 390 Duke">
+                </div>
+                <div class="bike-detail-content">
+                    <div>
+                        <h2>KTM 390 Duke</h2>
+                        <p class="bike-description">Aggressive street fighter with cornering ABS and premium suspension setup.</p>
+                        <div class="bike-specs">
+                            <div class="spec">
+                                <span class="spec-label">Engine</span>
+                                <span class="spec-value">373cc</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Power</span>
+                                <span class="spec-value">44 PS</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Top Speed</span>
+                                <span class="spec-value">170 km/h</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Brakes</span>
+                                <span class="spec-value">Cornering ABS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">₹2,20,000</p>
+                        <div class="bike-action">
+                            <button class="btn btn-primary btn-inquire">Inquire Now</button>
+                            <button class="btn btn-secondary" onclick="addToCompare('KTM 390 Duke')">Compare</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About BikeHub</h4>
+                    <p>Your trusted partner for quality motorcycles and expert service since 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="Bikes.html">Bikes</a></li>
+                        <li><a href="Price.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p> 123 Bike Street, Mumbai</p>
+                    <p> +91-9100-678-543</p>
+                    <p> info@bikehub.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BikeHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="compareBar" class="compare-bar">
+        <div class="compare-content">
+            <span id="compareCount">0 bikes selected</span>
+            <button class="btn btn-primary" onclick="viewComparison()">View Comparison</button>
+            <button class="btn btn-secondary" onclick="clearComparison()">Clear</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function filterBikes() {
+            const engineFilter = document.getElementById('engineFilter').value;
+            const priceFilter = document.getElementById('priceFilter').value;
+            const bikes = document.querySelectorAll('.bike-detail');
+
+            bikes.forEach(bike => {
+                let show = true;
+                const bikeEngine = bike.dataset.engine;
+                const bikePrice = parseInt(bike.dataset.price);
+
+                if (engineFilter && bikeEngine !== engineFilter) show = false;
+
+                if (priceFilter) {
+                    const [min, max] = priceFilter.split('-').map(Number);
+                    if (max && (bikePrice < min || bikePrice > max)) show = false;
+                    if (!max && bikePrice < min) show = false;
+                }
+
+                bike.style.display = show ? 'grid' : 'none';
+            });
+        }
+
+        function filterByCategory(category) {
+            const bikes = document.querySelectorAll('.bike-detail');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            bikes.forEach(bike => {
+                if (category === 'all' || bike.dataset.category === category) {
+                    bike.style.display = 'grid';
+                } else {
+                    bike.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

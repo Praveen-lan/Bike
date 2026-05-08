@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price List - BikeHub</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .price-hero {
+            background: linear-gradient(135deg, #e74c3c 0%, #2c3e50 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .price-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-table-wrapper {
+            background-color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .price-table thead {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .price-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #ecf0f1;
+        }
+
+        .price-table td {
+            padding: 15px;
+            border: 1px solid #ecf0f1;
+        }
+
+        .price-table tbody tr:nth-child(odd) {
+            background-color: #f8f9fa;
+        }
+
+        .price-table tbody tr:hover {
+            background-color: #ecf0f1;
+            transition: all 0.3s ease;
+        }
+
+        .bike-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .price-amount {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .category-badge.commuter {
+            background-color: #3498db;
+        }
+
+        .category-badge.sports {
+            background-color: #e74c3c;
+        }
+
+        .category-badge.cruiser {
+            background-color: #f39c12;
+        }
+
+        .financing-section {
+            background-color: #ecf0f1;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .financing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .finance-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .finance-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .finance-card p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .comparison-tools {
+            background-color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .comparison-tools h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .price-filter {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .price-filter select,
+        .price-filter input {
+            padding: 10px 15px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .price-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .price-table {
+                font-size: 0.9rem;
+            }
+
+            .price-table th,
+            .price-table td {
+                padding: 10px;
+            }
+
+            .financing-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🏍️ BikeHub</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="Bikes.html" class="nav-link">Bikes</a></li>
+                <li><a href="Price.html" class="nav-link active">Price List</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="hamburger"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="price-hero">
+        <h1>Price List</h1>
+        <p>Transparent pricing on all our bikes</p>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="bikes-section">
+        <div class="container">
+            <div class="price-filter">
+                <label for="sortPrice">Sort by:</label>
+                <select id="sortPrice" onchange="sortPriceTable()">
+                    <option value="asc">Price: Low to High</option>
+                    <option value="desc">Price: High to Low</option>
+                    <option value="name">Bike Name (A-Z)</option>
+                </select>
+            </div>
+
+            <!-- Price Table -->
+            <div class="price-table-wrapper">
+                <table class="price-table" id="priceTable">
+                    <thead>
+                        <tr>
+                            <th>Bike Model</th>
+                            <th>Category</th>
+                            <th>Engine</th>
+                            <th>Power</th>
+                            <th>Ex-Showroom Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="bike-name">Hero Splendor Plus</td>
+                            <td><span class="category-badge commuter">Commuter</span></td>
+                            <td>110cc</td>
+                            <td>8 PS</td>
+                            <td class="price-amount">₹72,000</td>
+                            <td><button class="btn btn-small" onclick="inquireNow('Hero Splendor Plus')">Inquire</button></td>
+                        </tr>
+                        <tr>
+                            <td class="bike-name">Honda CB Shine</td>
+                            <td><span class="category-badge commuter">Commuter</span></td>
+                            <td>125cc</td>
+                            <td>11 PS</td>
+                            <td class="price-amount">₹95,000</td>
+                            <td><button class="btn btn-small" onclick="inquireNow('Honda CB Shine')">Inquire</button></td>
+                        </tr>
+                        <tr>
+                            <td class="bike-name">Yamaha R15 V4</td>
+                            <td><span class="category-badge sports">Sports</span></td>
+                            <td>155cc</td>
+                            <td>18.6 PS</td>
+                            <td class="price-amount">₹1,65,000</td>
+                            <td><button class="btn btn-small" onclick="inquireNow('Yamaha R15 V4')">Inquire</button></td>
+                        </tr>
+                        <tr>
+                            <td class="bike-name">Bajaj Pulsar RS200</td>
+                            <td><span class="category-badge sports">Sports</span></td>
+                            <td>199.5cc</td>
+                            <td>24.5 PS</td>
+                            <td class="price-amount">₹1,75,000</td>
+                            <td><button class="btn btn-small" onclick="inquireNow('Bajaj Pulsar RS200')">Inquire</button></td>
+                        </tr>
+                        <tr>
+                            <td class="bike-name">Royal Enfield Classic 350</td>
+                            <td><span class="category-badge cruiser">Cruiser</span></td>
+                            <td>349cc</td>
+                            <td>20 PS</td>
+                            <td class="price-amount">₹1,75,000</td>
+                            <td><button class="btn btn-small" onclick="inquireNow('Royal Enfield Classic 350')">Inquire</button></td>
+                        </tr>
+                        <tr>
+                            <td class="bike-name">KTM 390 Duke</td>
+                            <td><span class="category-badge sports">Sports</span></td>
+                            <td>373cc</td>
+                            <td>44 PS</td>
+                            <td class="price-amount">₹2,20,000</td>
+                            <td><button class="btn btn-small" onclick="inquireNow('KTM 390 Duke')">Inquire</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financing Section -->
+    <section class="financing-section">
+        <div class="container">
+            <h2 class="section-title">Flexible Financing Options</h2>
+            <div class="financing-grid">
+                <div class="finance-card">
+                    <h3>🏦 Bank EMI</h3>
+                    <p>Low Interest Rates</p>
+                    <p class="highlight">6.5% - 8.5% p.a.</p>
+                    <p>Tenure: 12-60 months</p>
+                </div>
+                <div class="finance-card">
+                    <h3>💳 Credit Card</h3>
+                    <p>Cashback Offers</p>
+                    <p class="highlight">Up to 5% Cashback</p>
+                    <p>Plus Credit Card Rewards</p>
+                </div>
+                <div class="finance-card">
+                    <h3>🏥 Insurance</h3>
+                    <p>Comprehensive Coverage</p>
+                    <p class="highlight">₹2,000 - ₹5,000/year</p>
+                    <p>Third Party & Theft Cover</p>
+                </div>
+                <div class="finance-card">
+                    <h3>♻️ Exchange Offer</h3>
+                    <p>Upgrade Your Bike</p>
+                    <p class="highlight">Up to ₹50,000 Bonus</p>
+                    <p>On Old Bike Exchange</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Info -->
+    <section class="comparison-tools">
+        <div class="container">
+            <h2>Price Includes</h2>
+            <p style="color: #666; margin: 1rem 0;">✓ Road Tax | ✓ Registration | ✓ 5 Year Warranty | ✓ Free First Service | ✓ Accessories Kit</p>
+            
+            <h2 style="margin-top: 2rem;">Note</h2>
+            <p style="color: #666;">Prices are ex-showroom and subject to change. Please contact our showroom for on-road prices and exact details in your location.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About BikeHub</h4>
+                    <p>Your trusted partner for quality motorcycles and expert service since 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="Bikes.html">Bikes</a></li>
+                        <li><a href="Price.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 123 Bike Street, Mumbai</p>
+                    <p>📞 +91-9100-678-543</p>
+                    <p>📧 info@bikehub.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BikeHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function sortPriceTable() {
+            const sortValue = document.getElementById('sortPrice').value;
+            const table = document.getElementById('priceTable');
+            const rows = Array.from(table.querySelectorAll('tbody tr'));
+
+            rows.sort((a, b) => {
+                if (sortValue === 'asc') {
+                    const priceA = parseInt(a.cells[4].textContent.replace(/[₹,]/g, ''));
+                    const priceB = parseInt(b.cells[4].textContent.replace(/[₹,]/g, ''));
+                    return priceA - priceB;
+                } else if (sortValue === 'desc') {
+                    const priceA = parseInt(a.cells[4].textContent.replace(/[₹,]/g, ''));
+                    const priceB = parseInt(b.cells[4].textContent.replace(/[₹,]/g, ''));
+                    return priceB - priceA;
+                } else if (sortValue === 'name') {
+                    const nameA = a.cells[0].textContent.toLowerCase();
+                    const nameB = b.cells[0].textContent.toLowerCase();
+                    return nameA.localeCompare(nameB);
+                }
+            });
+
+            const tbody = table.querySelector('tbody');
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        function inquireNow(bikeName) {
+            alert(`Thank you for your interest in ${bikeName}!\n\nOur team will contact you soon with more details.`);
+        }
+    </script>
+</body>
+</html>
+    
+</body>
+</html>

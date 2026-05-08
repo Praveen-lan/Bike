@@ -3,47 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Information</title>
+    <title>BikeHub - Premium Motorcycle Showroom</title>
     <link rel="stylesheet" href="index.css">
-
-
-   
 </head>
-
 <body>
-
-    <!-- Header -->
-    <header>
-        <h1>Bike Showroom</h1>
-    </header>
-
-    <div class="container">
-
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <a href="#">Home</a>
-            <a href="#">Bikes</a>
-            <a href="#">Price</a>
-            <a href="#">Contact</a>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🏍️ BikeHub</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="Bikes.html" class="nav-link">Bikes</a></li>
+                <li><a href="Price.html" class="nav-link">Price List</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="hamburger"></span>
+            </div>
         </div>
+    </nav>
 
-        <!-- Main Content -->
-        <div class="content">
-            <center>
-                <h1>Bajaj Pulsar RS200</h1>
-                <figure>
-                    <img src="bike.png" alt="Bike Image">
-                    <figcaption>
-                        <h2>Best Bike under 2 Lakhs in India</h2>
-                    </figcaption>
-                </figure>
-            </center>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to BikeHub</h1>
+            <p>Discover the finest motorcycles with exceptional performance and style</p>
+            <button class="btn btn-primary" onclick="document.querySelector('.bikes-section').scrollIntoView({behavior: 'smooth'})">
+                Explore Bikes
+            </button>
         </div>
+    </section>
 
+    <!-- Featured Bikes Section -->
+    <section class="bikes-section">
+        <div class="container">
+            <h2 class="section-title">Featured Bikes</h2>
+            <div class="bikes-grid">
+                <!-- Bike Card 1 -->
+                <div class="bike-card">
+                    <div class="bike-image">
+                        <img src="https://img.indianautosblog.com/2021/02/18/2021-bajaj-pulsar-180-right-side-5d1c.jpg" alt="Bajaj Pulsar RS200">
+                    </div>
+                    <div class="bike-info">
+                        <h3>Bajaj Pulsar RS200</h3>
+                        <p class="bike-price">₹1,75,000</p>
+                        <p class="bike-details">
+                            <span>199cc Engine</span>
+                            <span>24.5 PS Power</span>
+                            <span>ABS Brakes</span>
+                        </p>
+                        <button class="btn btn-small" onclick="addToCompare('Pulsar RS200')">Compare</button>
+                    </div>
+                </div>
+
+                <!-- Bike Card 2 -->
+                <div class="bike-card">
+                    <div class="bike-image">
+                        <img src="https://imgd.aeplcdn.com/1280x720/n/bw/models/colors/honda-cb-shine-2018-black-1522393824206.jpg?20190103151915&q=80" alt="Honda CB Shine">
+                    </div>
+                    <div class="bike-info">
+                        <h3>Honda CB Shine</h3>
+                        <p class="bike-price">₹95,000</p>
+                        <p class="bike-details">
+                            <span>125cc Engine</span>
+                            <span>11 PS Power</span>
+                            <span>Disc Brakes</span>
+                        </p>
+                        <button class="btn btn-small" onclick="addToCompare('CB Shine')">Compare</button>
+                    </div>
+                </div>
+
+                <!-- Bike Card 3 -->
+                <div class="bike-card">
+                    <div class="bike-image">
+                        <img src="https://images.carandbike.com/cms/articles/2025/11/3205535/Royal_Enfield_Bullet_600_m1_800a17f38a.jpg" alt="Royal Enfield Classic">
+                    </div>
+                    <div class="bike-info">
+                        <h3>Royal Enfield Classic</h3>
+                        <p class="bike-price">₹1,75,000</p>
+                        <p class="bike-details">
+                            <span>350cc Engine</span>
+                            <span>20 PS Power</span>
+                            <span>Dual Disc Brakes</span>
+                        </p>
+                        <button class="btn btn-small" onclick="addToCompare('Classic 350')">Compare</button>
+                    </div>
+                </div>
+
+                <!-- Bike Card 4 -->
+                <div class="bike-card">
+                    <div class="bike-image">
+                        <img src="https://images.ctfassets.net/8zlbnewncp6f/1XMbKZJ9TZf5Um6BCeLTDp/9dafb85fb0f653b3200424b15070af9d/Yamaha_New_R15_V4__1_.jpg" alt="Yamaha R15">
+                    </div>
+                    <div class="bike-info">
+                        <h3>Yamaha R15 V4</h3>
+                        <p class="bike-price">₹1,65,000</p>
+                        <p class="bike-details">
+                            <span>155cc Engine</span>
+                            <span>18.6 PS Power</span>
+                            <span>ABS + Assist</span>
+                        </p>
+                        <button class="btn btn-small" onclick="addToCompare('R15 V4')">Compare</button>
+                    </div>
+                </div>
+
+                <!-- Bike Card 5 -->
+                <div class="bike-card">
+                    <div class="bike-image">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.T0aWgE-dHNzCgwfQHcNARAHaE7?r=0&w=1280&h=853&rs=1&pid=ImgDetMain&o=7&rm=3" alt="KTM 390 Duke">
+                    </div>
+                    <div class="bike-info">
+                        <h3>KTM 390 Duke</h3>
+                        <p class="bike-price">₹2,20,000</p>
+                        <p class="bike-details">
+                            <span>373cc Engine</span>
+                            <span>44 PS Power</span>
+                            <span>Cornering ABS</span>
+                        </p>
+                        <button class="btn btn-small" onclick="addToCompare('390 Duke')">Compare</button>
+                    </div>
+                </div>
+
+                <!-- Bike Card 6 -->
+                <div class="bike-card">
+                    <div class="bike-image">
+                        <img src="https://classyprice.com.bd/images/Hero-Splendor-Plus.jpg" alt="Hero MotoCorp Splendor">
+                    </div>
+                    <div class="bike-info">
+                        <h3>Hero Splendor Plus</h3>
+                        <p class="bike-price">₹72,000</p>
+                        <p class="bike-details">
+                            <span>110cc Engine</span>
+                            <span>8 PS Power</span>
+                            <span>Drum Brakes</span>
+                        </p>
+                        <button class="btn btn-small" onclick="addToCompare('Splendor Plus')">Compare</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose BikeHub?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <h3>Best Prices</h3>
+                    <p>We offer competitive pricing with no hidden charges</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <h3>Expert Service</h3>
+                    <p>Trained professionals to guide your purchase</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <h3>Warranty</h3>
+                    <p>Comprehensive warranty on all bikes</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <h3>Easy Financing</h3>
+                    <p>Flexible payment options available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Bar -->
+    <div id="compareBar" class="compare-bar">
+        <div class="compare-content">
+            <span id="compareCount">0 bikes selected</span>
+            <button class="btn btn-primary" onclick="viewComparison()">View Comparison</button>
+            <button class="btn btn-secondary" onclick="clearComparison()">Clear</button>
+        </div>
     </div>
 
-  
-   
-  
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About BikeHub</h4>
+                    <p>Your trusted partner for quality motorcycles and expert service since 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="Bikes.html">Bikes</a></li>
+                        <li><a href="Price.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 123 Bike Street, Mumbai</p>
+                    <p>📞 +91-9100-678-543</p>
+                    <p>📧 info@bikehub.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BikeHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
